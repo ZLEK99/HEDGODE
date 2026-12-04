@@ -1,7 +1,0 @@
-{
-  "primary_revision_seed": 2026,
-  "five_seed_evaluation": [2022, 2023, 2024, 2025, 2026],
-  "hierarchy_construction_kmeans_seed": 9,
-  "notes": "Fine-grained structural ablations use seed 2026 unless explicitly reported as five-seed mean +/- sample standard deviation."
-}
-

@@ -1,0 +1,19 @@
+{
+  "model": "HEDGODE",
+  "dataset": "SST-Bohai",
+  "num_nodes": 135,
+  "num_regions": 10,
+  "input_length": 35,
+  "output_length": 7,
+  "batch_size": 8,
+  "context_channels": 4,
+  "context_fusion": "concat_mlp",
+  "partition_strategy": "fixed",
+  "ode_solver": "euler",
+  "ode_time": 1.0,
+  "ode_step_size": 0.25,
+  "ode_steps": 4,
+  "primary_seed": 2026,
+  "multi_seed_evaluation": [2022, 2023, 2024, 2025, 2026]
+}
+

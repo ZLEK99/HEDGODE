@@ -1,62 +1,53 @@
-# HEDGODE Supplementary Material
+# HEDGODE
 
-This repository provides the experimental protocol, preprocessing utilities,
-configuration records, sanitized numerical outputs, and representation-analysis
-figures used in the revision.
+This repository is a public preview of HEDGODE, a hierarchical graph neural
+ordinary differential equation model for spatiotemporal forecasting.
 
-## Included
-
-- dataset and feature definitions used by the added experiments;
-- context-channel and fusion ablation settings;
-- sanitized released result tables (no local paths or checkpoint locations);
-- branch-wise cosine-similarity matrices and publication figures;
-- evaluation definitions and high-level model/interface pseudocode.
-
-## Artifact availability
-
-- the core HEDGODE model implementation;
-- Node/Region Graph ODE vector fields and graph operators;
-- Transmit, Gate, temporal-convolution, and decoder implementations;
-- training engine, checkpoint loading logic, and trained weights;
-- raw or processed datasets whose redistribution is not authorized.
-
-The consolidated training/model implementation and checkpoint instructions are
-planned for the archival release upon publication.
-
-## Repository contents
+## What is included
 
 ```text
-configs/       Experiment definitions and dataset dimensions
-docs/          Method/interface description and feature audit
-preprocessing/ Non-model data preparation and hierarchy-construction utilities
-results/       Sanitized metrics and branch-similarity matrices
-figures/       Reviewer-analysis figures in PNG and vector PDF
-analysis/      Standalone validation/plotting utility for released matrices
+HEDGODE/
+├── config/                 # Example experimental configuration
+├── datasets/               # Dataset interface and expected organization
+├── models/                 # Public HEDGODE model interface
+├── utils/                  # Evaluation metrics
+├── docs/                   # Data and experiment specifications
+├── requirements.txt
+└── README.md
 ```
 
-## Verify the released branch analysis
+## Public interface
 
-The matrices in `results/branch_similarity/` contain the mean cosine similarity
-between corresponding pre-fusion branch representations over all test samples,
-time steps, and nodes. To regenerate the figures from the released matrices:
+```python
+from models import HEDGODE
 
-```bash
-python analysis/plot_branch_similarity.py \
-  --input results/branch_similarity/sst_bohai_cosine_similarity.csv \
-  --output figures/sst_bohai_branch_cosine
+model = HEDGODE(config)
+prediction = model(node_inputs, region_inputs, node_graph, region_graph)
 ```
 
-Use the analogous PeMS04 CSV for the traffic panel.
+The public interface records the expected inputs and outputs without exposing
+the consolidated Graph ODE, cross-scale transfer, or training implementation.
 
-## Scope of interpretation
+## Configuration
 
-Low off-diagonal cosine similarity supports representation diversity and argues
-against complete branch collapse. It does not by itself establish causal
-environment disentanglement or a one-to-one correspondence between a branch and
-a physical environmental factor.
+`config/example_config.json` records the principal settings used in the
+revision, including sequence lengths, random seeds, node–region counts, and the
+fixed-step Euler configuration.
 
-The fine-grained context-ablation table should be added only after its values
-have been reconciled with the final server runs used in the manuscript. Local
-intermediate outputs are intentionally excluded to avoid publishing a table
-that conflicts with the submitted revision.
+## Data
+
+Raw and processed arrays are not included. `docs/DATA_FEATURES.md` and
+`docs/DATA_MANIFEST.md` describe the expected features, splits, shapes, and file
+organization. Public datasets should be obtained under their respective terms.
+
+## Evaluation
+
+MAE, RMSE, and MAPE implementations are provided in `utils/metrics.py`. The
+evaluation and reporting protocol is summarized in
+`docs/EXPERIMENT_PROTOCOL.md`.
+
+## Availability
+
+The consolidated implementation and checkpoint instructions are planned for
+the archival release upon publication.
 
